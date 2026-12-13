@@ -136,7 +136,7 @@ function App() {
     <main>
       <section className="hero">
         <div className="eyebrow">COMMUNITY ITEM CATALOG</div>
-        <h1>{lang === "ru" ? "BFP - Реальные цены" : "Every item. One place."}</h1>
+        <h1>{lang === "ru" ? "«BFP - Реальные цены»" : "«BFP - real prices»"}</h1>
         <p>{lang === "ru" ? "Ищи фрукты, скины и геймпассы в едином каталоге." : "Find fruits, skins and gamepasses in one simple catalog."}</p>
         <div className="search-wrap"><Search size={19}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder={t.search}/><kbd>⌕</kbd></div>
       </section>
