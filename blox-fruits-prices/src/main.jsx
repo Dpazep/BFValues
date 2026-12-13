@@ -124,7 +124,7 @@ function App() {
 
   return <div className="app-shell">
     <header className="topbar">
-      <a className="brand" href="#"><span className="brand-mark">BF</span><span><b>{t.title}</b><small>{t.subtitle}</small></span></a>
+      <a className="brand" href="#"><span className="brand-mark">BFP</span><span><b>{t.title}</b><small>{t.subtitle}</small></span></a>
       <div className="header-actions">
         <button className="icon-btn language" onClick={() => setLang(lang === "ru" ? "en" : "ru")} title={t.language}><Globe2 size={17}/>{lang.toUpperCase()}</button>
         {session
