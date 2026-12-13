@@ -10,7 +10,7 @@ const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabase
 
 const copy = {
   ru: {
-    title: "Blox Fruits", subtitle: "Каталог цен и предметов",
+    title: "Blox Fruits Prise", subtitle: "Каталог цен и предметов",
     search: "Найти предмет...", all: "Все предметы", fruits: "Фрукты", skins: "Скины", passes: "Геймпассы",
     noItems: "Пока нет предметов", noItemsHint: "Проверенные предметы появятся здесь после добавления в каталог.",
     admin: "Админ-панель", signIn: "Войти", email: "Электронная почта", password: "Пароль",
@@ -24,7 +24,7 @@ const copy = {
     language: "Язык", filter: "Фильтр", allTypes: "Все типы", valueLabel: "Стоимость"
   },
   en: {
-    title: "Blox Fruits", subtitle: "Items & values catalog",
+    title: "Blox Fruits Prise", subtitle: "Items & values catalog",
     search: "Search items...", all: "All items", fruits: "Fruits", skins: "Skins", passes: "Gamepasses",
     noItems: "No items yet", noItemsHint: "Verified items will appear here after they are added to the catalog.",
     admin: "Admin panel", signIn: "Sign in", email: "Email", password: "Password",
@@ -136,7 +136,7 @@ function App() {
     <main>
       <section className="hero">
         <div className="eyebrow">COMMUNITY ITEM CATALOG</div>
-        <h1>{lang === "ru" ? "Все предметы. В одном месте." : "Every item. One place."}</h1>
+        <h1>{lang === "ru" ? "Все цены - здесь." : "Every item. One place."}</h1>
         <p>{lang === "ru" ? "Ищи фрукты, скины и геймпассы в едином каталоге." : "Find fruits, skins and gamepasses in one simple catalog."}</p>
         <div className="search-wrap"><Search size={19}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder={t.search}/><kbd>⌕</kbd></div>
       </section>
