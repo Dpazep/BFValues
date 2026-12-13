@@ -1,0 +1,193 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { createClient } from "@supabase/supabase-js";
+import { Search, Globe2, Shield, Plus, Pencil, Trash2, LogOut, X, Menu } from "lucide-react";
+import "./style.css";
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
+
+const copy = {
+  ru: {
+    title: "Blox Fruits", subtitle: "Каталог цен и предметов",
+    search: "Найти предмет...", all: "Все предметы", fruits: "Фрукты", skins: "Скины", passes: "Геймпассы",
+    noItems: "Пока нет предметов", noItemsHint: "Проверенные предметы появятся здесь после добавления в каталог.",
+    admin: "Админ-панель", signIn: "Войти", email: "Электронная почта", password: "Пароль",
+    signOut: "Выйти", add: "Добавить предмет", edit: "Изменить", delete: "Удалить",
+    nameRu: "Название на русском", nameEn: "Название на английском", type: "Тип предмета",
+    value: "Стоимость", image: "Ссылка на изображение", save: "Сохранить", cancel: "Отмена",
+    fruit: "Фрукт", skin: "Скин", gamepass: "Геймпасс", valueHint: "Оставь пустым, если стоимость не нужна.",
+    loading: "Загрузка...", setup: "Подключи Supabase, чтобы включить каталог и вход администратора.",
+    loginError: "Не удалось войти. Проверь почту и пароль.", saveError: "Не удалось сохранить. Проверь подключение и права доступа.",
+    deleteConfirm: "Удалить этот предмет?", adminOnly: "Управление доступно только авторизованному администратору.",
+    language: "Язык", filter: "Фильтр", allTypes: "Все типы", valueLabel: "Стоимость"
+  },
+  en: {
+    title: "Blox Fruits", subtitle: "Items & values catalog",
+    search: "Search items...", all: "All items", fruits: "Fruits", skins: "Skins", passes: "Gamepasses",
+    noItems: "No items yet", noItemsHint: "Verified items will appear here after they are added to the catalog.",
+    admin: "Admin panel", signIn: "Sign in", email: "Email", password: "Password",
+    signOut: "Sign out", add: "Add item", edit: "Edit", delete: "Delete",
+    nameRu: "Russian name", nameEn: "English name", type: "Item type",
+    value: "Value", image: "Image URL", save: "Save", cancel: "Cancel",
+    fruit: "Fruit", skin: "Skin", gamepass: "Gamepass", valueHint: "Leave blank if this item has no value.",
+    loading: "Loading...", setup: "Connect Supabase to enable the catalog and administrator sign-in.",
+    loginError: "Sign-in failed. Check your email and password.", saveError: "Could not save. Check the connection and access policies.",
+    deleteConfirm: "Delete this item?", adminOnly: "Management is available only to an authenticated administrator.",
+    language: "Language", filter: "Filter", allTypes: "All types", valueLabel: "Value"
+  }
+};
+
+const emptyForm = { name_ru: "", name_en: "", type: "fruit", value: "", image_url: "" };
+
+function App() {
+  const [lang, setLang] = useState("ru");
+  const [items, setItems] = useState([]);
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState("all");
+  const [loading, setLoading] = useState(Boolean(supabase));
+  const [session, setSession] = useState(null);
+  const [adminOpen, setAdminOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [form, setForm] = useState(emptyForm);
+  const [editing, setEditing] = useState(null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const t = copy[lang];
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, current) => setSession(current));
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
+  async function loadItems() {
+    if (!supabase) { setLoading(false); return; }
+    setLoading(true);
+    const { data, error: loadError } = await supabase.from("items").select("*").order("sort_order").order("name_en");
+    if (!loadError) setItems(data || []);
+    setLoading(false);
+  }
+
+  useEffect(() => { loadItems(); }, []);
+
+  const filtered = useMemo(() => items.filter(item => {
+    const name = `${item.name_ru || ""} ${item.name_en || ""}`.toLowerCase();
+    return name.includes(query.toLowerCase()) && (filter === "all" || item.type === filter);
+  }), [items, query, filter]);
+
+  async function signIn(e) {
+    e.preventDefault(); setError("");
+    if (!supabase) { setError(t.setup); return; }
+    const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
+    if (authError) setError(t.loginError);
+    else { setLoginOpen(false); setAdminOpen(true); setPassword(""); }
+  }
+
+  async function signOut() {
+    await supabase?.auth.signOut();
+    setAdminOpen(false);
+  }
+
+  function startEdit(item = null) {
+    setEditing(item?.id || null);
+    setForm(item ? { name_ru: item.name_ru || "", name_en: item.name_en || "", type: item.type, value: item.value ?? "", image_url: item.image_url || "" } : emptyForm);
+  }
+
+  async function saveItem(e) {
+    e.preventDefault(); setError("");
+    if (!supabase || !session) { setError(t.adminOnly); return; }
+    const payload = {
+      name_ru: form.name_ru.trim(), name_en: form.name_en.trim(), type: form.type,
+      value: form.value === "" ? null : Number(form.value),
+      image_url: form.image_url.trim() || null
+    };
+    const result = editing
+      ? await supabase.from("items").update(payload).eq("id", editing)
+      : await supabase.from("items").insert(payload);
+    if (result.error) { setError(t.saveError); return; }
+    setForm(emptyForm); setEditing(null); await loadItems();
+  }
+
+  async function deleteItem(id) {
+    if (!window.confirm(t.deleteConfirm) || !supabase || !session) return;
+    const { error: deleteError } = await supabase.from("items").delete().eq("id", id);
+    if (deleteError) setError(t.saveError); else await loadItems();
+  }
+
+  const types = [
+    ["all", t.all], ["fruit", t.fruits], ["skin", t.skins], ["gamepass", t.passes]
+  ];
+
+  return <div className="app-shell">
+    <header className="topbar">
+      <a className="brand" href="#"><span className="brand-mark">BF</span><span><b>{t.title}</b><small>{t.subtitle}</small></span></a>
+      <div className="header-actions">
+        <button className="icon-btn language" onClick={() => setLang(lang === "ru" ? "en" : "ru")} title={t.language}><Globe2 size={17}/>{lang.toUpperCase()}</button>
+        {session
+          ? <button className="admin-btn" onClick={() => setAdminOpen(!adminOpen)}><Shield size={16}/>{t.admin}</button>
+          : <button className="admin-btn" onClick={() => setLoginOpen(true)}><Shield size={16}/>{t.admin}</button>}
+      </div>
+    </header>
+
+    <main>
+      <section className="hero">
+        <div className="eyebrow">COMMUNITY ITEM CATALOG</div>
+        <h1>{lang === "ru" ? "Все предметы. В одном месте." : "Every item. One place."}</h1>
+        <p>{lang === "ru" ? "Ищи фрукты, скины и геймпассы в едином каталоге." : "Find fruits, skins and gamepasses in one simple catalog."}</p>
+        <div className="search-wrap"><Search size={19}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder={t.search}/><kbd>⌕</kbd></div>
+      </section>
+
+      <section className="catalog">
+        <div className="catalog-head">
+          <div><div className="section-kicker">{t.filter}</div><h2>{t.all}</h2></div>
+          <div className="count">{filtered.length} <span>{lang === "ru" ? "предметов" : "items"}</span></div>
+        </div>
+        <nav className="filters">
+          {types.map(([key, label]) => <button key={key} className={filter === key ? "filter active" : "filter"} onClick={() => setFilter(key)}>{label}</button>)}
+        </nav>
+
+        {!supabase && <div className="notice"><b>Настройка базы данных</b><span>{t.setup}</span></div>}
+        {loading ? <div className="empty">{t.loading}</div> : filtered.length === 0
+          ? <div className="empty-state"><div className="empty-icon">✦</div><h3>{t.noItems}</h3><p>{t.noItemsHint}</p></div>
+          : <div className="item-grid">{filtered.map(item => <article className="item-card" key={item.id}>
+              <div className="item-image">{item.image_url ? <img src={item.image_url} alt={lang === "ru" ? item.name_ru : item.name_en} loading="lazy"/> : <span>✦</span>}</div>
+              <div className="item-meta"><span className={`type-tag ${item.type}`}>{t[item.type]}</span>{item.value !== null && item.value !== undefined && <b className="value">{Number(item.value).toLocaleString(lang === "ru" ? "ru-RU" : "en-US")}</b>}</div>
+              <h3>{(lang === "ru" ? item.name_ru : item.name_en) || item.name_en || item.name_ru}</h3>
+              {session && <div className="card-tools"><button onClick={() => {startEdit(item);setAdminOpen(true)}}><Pencil size={14}/>{t.edit}</button><button onClick={() => deleteItem(item.id)}><Trash2 size={14}/>{t.delete}</button></div>}
+            </article>)}</div>}
+      </section>
+    </main>
+    <footer><span className="brand-mark small">BF</span><span>Blox Fruits Prices</span><span className="footer-note">Unofficial community project</span></footer>
+
+    {loginOpen && <div className="overlay" onMouseDown={e => e.target === e.currentTarget && setLoginOpen(false)}><form className="modal compact" onSubmit={signIn}>
+      <button type="button" className="close" onClick={() => setLoginOpen(false)}><X/></button><div className="modal-icon"><Shield/></div><h2>{t.admin}</h2><p>{t.adminOnly}</p>
+      <label>{t.email}<input type="email" required value={email} onChange={e => setEmail(e.target.value)}/></label>
+      <label>{t.password}<input type="password" required value={password} onChange={e => setPassword(e.target.value)}/></label>
+      {error && <div className="error">{error}</div>}<button className="primary full">{t.signIn}</button>
+    </form></div>}
+
+    {adminOpen && session && <div className="overlay" onMouseDown={e => e.target === e.currentTarget && setAdminOpen(false)}><div className="modal admin-modal">
+      <div className="modal-head"><div><div className="section-kicker">OWNER TOOLS</div><h2>{t.admin}</h2></div><button className="close" onClick={() => setAdminOpen(false)}><X/></button></div>
+      <div className="admin-toolbar"><span>{session.user.email}</span><button className="subtle-btn" onClick={signOut}><LogOut size={15}/>{t.signOut}</button></div>
+      <form className="item-form" onSubmit={saveItem}>
+        <h3>{editing ? t.edit : t.add}</h3>
+        <div className="form-grid">
+          <label>{t.nameRu}<input required value={form.name_ru} onChange={e => setForm({...form,name_ru:e.target.value})}/></label>
+          <label>{t.nameEn}<input required value={form.name_en} onChange={e => setForm({...form,name_en:e.target.value})}/></label>
+          <label>{t.type}<select value={form.type} onChange={e => setForm({...form,type:e.target.value})}><option value="fruit">{t.fruit}</option><option value="skin">{t.skin}</option><option value="gamepass">{t.gamepass}</option></select></label>
+          <label>{t.value}<input type="number" min="0" step="any" value={form.value} onChange={e => setForm({...form,value:e.target.value})}/><small>{t.valueHint}</small></label>
+          <label className="wide">{t.image}<input type="url" placeholder="https://..." value={form.image_url} onChange={e => setForm({...form,image_url:e.target.value})}/></label>
+        </div>
+        {error && <div className="error">{error}</div>}
+        <div className="form-actions"><button type="button" className="subtle-btn" onClick={() => {setForm(emptyForm);setEditing(null)}}>{t.cancel}</button><button className="primary"><Plus size={16}/>{t.save}</button></div>
+      </form>
+      <div className="admin-list"><h3>{lang === "ru" ? "Предметы в каталоге" : "Catalog items"}</h3>{items.map(item => <div key={item.id}><span>{item.name_en} <small>({item.type})</small></span><button onClick={() => startEdit(item)}><Pencil size={14}/></button></div>)}</div>
+    </div></div>}
+  </div>;
+}
+
+createRoot(document.getElementById("root")).render(<App/>);
