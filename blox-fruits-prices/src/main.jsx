@@ -216,7 +216,9 @@ function App() {
               <div className="item-image">
   {(permanentItems[item.id] && item.permanent_image_url) || item.image_url
   ? <img
-  src={item.permanent_image_url || item.image_url}
+  src={permanentItems[item.id] && item.permanent_image_url
+  ? item.permanent_image_url
+  : item.image_url}
   alt={lang === "ru" ? item.name_ru : item.name_en}
   loading="lazy"
 />
