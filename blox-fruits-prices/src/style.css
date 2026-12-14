@@ -254,7 +254,8 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
 }
 
 
-/* Sakura branches background */
+
+/* Natural sakura branches */
 .sakura-branches {
   position: fixed;
   inset: 0;
@@ -266,76 +267,55 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
 .branch {
   position: absolute;
   display: block;
-  width: 720px;
-  height: 480px;
-  opacity: 0.38;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' fill='none'%3E%3Cg stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-20 380 C65 310 95 280 165 235 S260 180 335 145 S455 80 620 -20' stroke='%235279ad' stroke-width='7'/%3E%3Cpath d='M65 320 C30 270 20 230 30 180 M65 320 C115 285 130 245 125 205 M145 250 C110 205 105 165 125 125 M145 250 C195 220 215 180 210 145' stroke='%237598c4' stroke-width='4'/%3E%3Cpath d='M250 190 C215 145 215 105 235 65 M250 190 C300 170 325 130 325 90 M340 140 C320 95 330 55 360 25 M340 140 C390 120 415 85 425 45' stroke='%23405f8b' stroke-width='4'/%3E%3Cpath d='M430 85 C410 45 425 15 455 -10 M430 85 C480 65 510 35 525 5 M90 300 C80 260 90 235 110 210 M195 220 C180 180 190 150 215 125 M300 165 C290 125 305 95 330 75 M475 60 C470 30 485 5 510 -15' stroke='%237598c4' stroke-width='2.5'/%3E%3Cpath d='M30 180 C5 155 0 125 5 100 M125 125 C100 95 105 65 125 40 M235 65 C220 35 230 10 250 -10 M360 25 C350 0 360 -20 380 -35' stroke='%235279ad' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  width: 760px;
+  height: 510px;
+  opacity: 0.48;
   background-repeat: no-repeat;
   background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' fill='none'%3E%3Cg stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-20 390 C55 345 95 300 155 260 C220 215 285 205 350 155 C425 95 490 70 620 -20' stroke='%235279ad' stroke-width='12'/%3E%3Cpath d='M75 330 C45 280 25 245 5 205 M75 330 C125 300 145 265 150 220 M155 260 C120 210 115 170 130 125 M155 260 C205 230 225 190 225 150 M260 210 C230 165 235 125 255 85 M260 210 C315 185 340 145 345 105 M350 155 C325 110 340 70 365 35 M350 155 C405 135 430 100 445 65 M455 85 C445 45 465 15 490 -10' stroke='%235279ad' stroke-width='6'/%3E%3Cpath d='M15 205 C-5 175 0 145 15 120 M130 125 C105 90 110 55 130 30 M150 220 C145 185 160 160 185 140 M225 150 C205 115 215 85 240 60 M255 85 C245 55 255 30 275 10 M345 105 C335 75 350 45 375 25 M445 65 C440 35 455 10 480 -5 M365 35 C360 10 375 -10 395 -25' stroke='%237598c4' stroke-width='3'/%3E%3C/g%3E%3Cg fill='%23e9a1c3'%3E%3Cellipse cx='15' cy='120' rx='8' ry='17' transform='rotate(-35 15 120)'/%3E%3Cellipse cx='130' cy='30' rx='8' ry='17' transform='rotate(25 130 30)'/%3E%3Cellipse cx='185' cy='140' rx='8' ry='17' transform='rotate(45 185 140)'/%3E%3Cellipse cx='240' cy='60' rx='8' ry='17' transform='rotate(35 240 60)'/%3E%3Cellipse cx='275' cy='10' rx='8' ry='17' transform='rotate(-25 275 10)'/%3E%3Cellipse cx='375' cy='25' rx='8' ry='17' transform='rotate(30 375 25)'/%3E%3Cellipse cx='480' cy='-5' rx='8' ry='17' transform='rotate(35 480 -5)'/%3E%3C/g%3E%3Cg fill='%23f5bfd7'%3E%3Ccircle cx='65' cy='270' r='8'/%3E%3Ccircle cx='145' cy='185' r='9'/%3E%3Ccircle cx='220' cy='110' r='8'/%3E%3Ccircle cx='315' cy='135' r='9'/%3E%3Ccircle cx='410' cy='75' r='8'/%3E%3C/g%3E%3Cg fill='%23f8df9b'%3E%3Ccircle cx='65' cy='270' r='3'/%3E%3Ccircle cx='145' cy='185' r='3'/%3E%3Ccircle cx='220' cy='110' r='3'/%3E%3Ccircle cx='315' cy='135' r='3'/%3E%3Ccircle cx='410' cy='75' r='3'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Flower clusters */
+/* Remove old CSS flower decorations */
 .branch::before,
 .branch::after {
-  content: "";
-  position: absolute;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 50% 12%, #f5bfd7 0 15%, transparent 17%),
-    radial-gradient(ellipse at 85% 38%, #e9a1c3 0 15%, transparent 17%),
-    radial-gradient(ellipse at 72% 82%, #f5bfd7 0 15%, transparent 17%),
-    radial-gradient(ellipse at 28% 82%, #e9a1c3 0 15%, transparent 17%),
-    radial-gradient(ellipse at 15% 38%, #f5bfd7 0 15%, transparent 17%),
-    radial-gradient(circle at 50% 48%, #f8df9b 0 7%, transparent 9%);
-  filter: drop-shadow(0 0 7px #e9a1c366);
+  display: none;
+  content: none;
 }
 
-.branch::before {
-  top: 28%;
-  left: 28%;
-}
-
-.branch::after {
-  top: 58%;
-  left: 67%;
-  transform: scale(0.75);
-}
-
-/* Different branch positions and growth directions */
+/* Branches entering from outside the screen */
 .branch-one {
   top: -190px;
   left: -390px;
-  transform: rotate(12deg) scale(1.15);
+  transform: rotate(8deg) scale(1.15);
 }
 
 .branch-two {
-  top: -170px;
-  right: -410px;
+  top: -160px;
+  right: -400px;
   transform: scaleX(-1) rotate(12deg) scale(1.1);
 }
 
 .branch-three {
-  top: 38%;
-  left: -440px;
-  transform: rotate(-8deg) scale(1.25);
+  bottom: -240px;
+  left: -400px;
+  transform: rotate(-12deg) scale(1.2);
 }
 
 .branch-four {
-  top: 48%;
-  right: -430px;
-  transform: scaleX(-1) rotate(-8deg) scale(1.2);
+  bottom: -230px;
+  right: -410px;
+  transform: scaleX(-1) rotate(-10deg) scale(1.15);
 }
 
 .branch-five {
   display: none;
 }
 
-/* Keep content above branches */
+/* Keep website content above branches */
 .app-shell {
   position: relative;
   z-index: 1;
 }
+
 
 
