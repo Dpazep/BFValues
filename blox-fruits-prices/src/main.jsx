@@ -47,6 +47,7 @@ function App() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const [sortOrder, setSortOrder] = useState("high");
+  const [sortOpen, setSortOpen] = useState(false);
   const [loading, setLoading] = useState(Boolean(supabase));
   const [session, setSession] = useState(null);
   const [adminOpen, setAdminOpen] = useState(false);
@@ -171,17 +172,40 @@ function App() {
         </nav>
         <div className="sort-control">
   <label>{lang === "ru" ? "Сортировка:" : "Sort by:"}</label>
-  <select
-    value={sortOrder}
-    onChange={e => setSortOrder(e.target.value)}
+  <div className="custom-sort">
+  <button
+    className="sort-button"
+    onClick={() => setSortOpen(!sortOpen)}
   >
-    <option value="high">
-      {lang === "ru" ? "Сначала дорогие" : "Highest price first"}
-    </option>
-    <option value="low">
-      {lang === "ru" ? "Сначала дешёвые" : "Lowest price first"}
-    </option>
-  </select>
+    {sortOrder === "high"
+      ? (lang === "ru" ? "Сначала дорогие" : "Highest price first")
+      : (lang === "ru" ? "Сначала дешёвые" : "Lowest price first")}
+    <span className={sortOpen ? "arrow rotated" : "arrow"}>⌄</span>
+  </button>
+
+  {sortOpen && (
+    <div className="sort-menu">
+      <button
+        className={sortOrder === "high" ? "active" : ""}
+        onClick={() => {
+          setSortOrder("high");
+          setSortOpen(false);
+        }}
+      >
+        {lang === "ru" ? "Сначала дорогие" : "Highest price first"}
+      </button>
+
+      <button
+        className={sortOrder === "low" ? "active" : ""}
+        onClick={() => {
+          setSortOrder("low");
+          setSortOpen(false);
+        }}
+      >
+        {lang === "ru" ? "Сначала дешёвые" : "Lowest price first"}
+      </button>
+    </div>
+  )}
 </div>
 
         {!supabase && <div className="notice"><b>Настройка базы данных</b><span>{t.setup}</span></div>}
