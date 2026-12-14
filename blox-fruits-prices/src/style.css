@@ -149,7 +149,29 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
 .permanent-button:hover {
   background: #354f75;
 }
-.mode-badge {
+.item-image .mode-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  color: #17283e;
+
+  background: #5798d8;
+  border: 1px solid #78b4ef;
+
   animation: badge-change 0.3s ease;
 }
 
