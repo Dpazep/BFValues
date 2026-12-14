@@ -215,13 +215,11 @@ function App() {
           : <div className="item-grid">{filtered.map(item => <article className="item-card" key={item.id}>
               <div className="item-image">
   {(permanentItems[item.id] && item.permanent_image_url) || item.image_url
-    ? <img
-        src={item.permanent_image_url || item.image_url}
-          ? item.permanent_image_url
-          : item.image_url}
-        alt={lang === "ru" ? item.name_ru : item.name_en}
-        loading="lazy"
-      />
+  ? <img
+  src={item.permanent_image_url || item.image_url}
+  alt={lang === "ru" ? item.name_ru : item.name_en}
+  loading="lazy"
+/>
     : <span>✦</span>}
 </div>
               <div className="item-meta"><span className={`type-tag ${item.type}`}>{t[item.type]}</span>{(permanentItems[item.id] ? item.permanent_value : item.value) != null && (
