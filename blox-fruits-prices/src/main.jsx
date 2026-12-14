@@ -207,7 +207,7 @@ function App() {
     </div>
   )}
 </div>
-
+</div>
         {!supabase && <div className="notice"><b>Настройка базы данных</b><span>{t.setup}</span></div>}
         {loading ? <div className="empty">{t.loading}</div> : filtered.length === 0
           ? <div className="empty-state"><div className="empty-icon">✦</div><h3>{t.noItems}</h3><p>{t.noItemsHint}</p></div>
