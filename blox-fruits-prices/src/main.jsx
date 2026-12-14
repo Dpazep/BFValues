@@ -154,6 +154,13 @@ function App() {
     <span className="sakura-petal" style={{"--left":"76%", "--duration":"22s", "--delay":"-14s"}} />
     <span className="sakura-petal" style={{"--left":"91%", "--duration":"24s", "--delay":"-5s"}} />
   </div>
+    <div className="sakura-branches" aria-hidden="true">
+  <span className="branch branch-one" />
+  <span className="branch branch-two" />
+  <span className="branch branch-three" />
+  <span className="branch branch-four" />
+  <span className="branch branch-five" />
+</div>
   <div className="app-shell">
     <header className="topbar">
       <a className="brand" href="#"><span className="brand-mark">BFP</span><span><b>{t.title}</b><small>{t.subtitle}</small></span></a>
