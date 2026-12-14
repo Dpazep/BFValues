@@ -211,14 +211,23 @@ function App() {
           ? <div className="empty-state"><div className="empty-icon">✦</div><h3>{t.noItems}</h3><p>{t.noItemsHint}</p></div>
           : <div className="item-grid">{filtered.map(item => <article className="item-card" key={item.id}>
               <div className="item-image">
+  {item.type === "fruit" && (
+    <span
+      key={permanentItems[item.id] ? "P" : "N"}
+      className={`mode-badge ${permanentItems[item.id] ? "permanent" : "normal"}`}
+    >
+      {permanentItems[item.id] ? "P" : "N"}
+    </span>
+  )}
+
   {(permanentItems[item.id] && item.permanent_image_url) || item.image_url
-  ? <img
-  src={permanentItems[item.id] && item.permanent_image_url
-  ? item.permanent_image_url
-  : item.image_url}
-  alt={lang === "ru" ? item.name_ru : item.name_en}
-  loading="lazy"
-/>
+    ? <img
+        src={permanentItems[item.id] && item.permanent_image_url
+          ? item.permanent_image_url
+          : item.image_url}
+        alt={lang === "ru" ? item.name_ru : item.name_en}
+        loading="lazy"
+      />
     : <span>✦</span>}
 </div>
               <div className="item-meta"><span className={`type-tag ${item.type}`}>{t[item.type]}</span>{(permanentItems[item.id] ? item.permanent_value : item.value) != null && (
