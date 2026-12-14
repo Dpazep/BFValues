@@ -255,6 +255,7 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
 
 
 
+
 /* Natural sakura branches */
 .sakura-branches {
   position: fixed;
@@ -267,55 +268,54 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
 .branch {
   position: absolute;
   display: block;
-  width: 760px;
-  height: 510px;
-  opacity: 0.48;
+  width: 950px;
+  height: 650px;
+  opacity: 0.43;
   background-repeat: no-repeat;
-  background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' fill='none'%3E%3Cg stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-20 390 C55 345 95 300 155 260 C220 215 285 205 350 155 C425 95 490 70 620 -20' stroke='%235279ad' stroke-width='12'/%3E%3Cpath d='M75 330 C45 280 25 245 5 205 M75 330 C125 300 145 265 150 220 M155 260 C120 210 115 170 130 125 M155 260 C205 230 225 190 225 150 M260 210 C230 165 235 125 255 85 M260 210 C315 185 340 145 345 105 M350 155 C325 110 340 70 365 35 M350 155 C405 135 430 100 445 65 M455 85 C445 45 465 15 490 -10' stroke='%235279ad' stroke-width='6'/%3E%3Cpath d='M15 205 C-5 175 0 145 15 120 M130 125 C105 90 110 55 130 30 M150 220 C145 185 160 160 185 140 M225 150 C205 115 215 85 240 60 M255 85 C245 55 255 30 275 10 M345 105 C335 75 350 45 375 25 M445 65 C440 35 455 10 480 -5 M365 35 C360 10 375 -10 395 -25' stroke='%237598c4' stroke-width='3'/%3E%3C/g%3E%3Cg fill='%23e9a1c3'%3E%3Cellipse cx='15' cy='120' rx='8' ry='17' transform='rotate(-35 15 120)'/%3E%3Cellipse cx='130' cy='30' rx='8' ry='17' transform='rotate(25 130 30)'/%3E%3Cellipse cx='185' cy='140' rx='8' ry='17' transform='rotate(45 185 140)'/%3E%3Cellipse cx='240' cy='60' rx='8' ry='17' transform='rotate(35 240 60)'/%3E%3Cellipse cx='275' cy='10' rx='8' ry='17' transform='rotate(-25 275 10)'/%3E%3Cellipse cx='375' cy='25' rx='8' ry='17' transform='rotate(30 375 25)'/%3E%3Cellipse cx='480' cy='-5' rx='8' ry='17' transform='rotate(35 480 -5)'/%3E%3C/g%3E%3Cg fill='%23f5bfd7'%3E%3Ccircle cx='65' cy='270' r='8'/%3E%3Ccircle cx='145' cy='185' r='9'/%3E%3Ccircle cx='220' cy='110' r='8'/%3E%3Ccircle cx='315' cy='135' r='9'/%3E%3Ccircle cx='410' cy='75' r='8'/%3E%3C/g%3E%3Cg fill='%23f8df9b'%3E%3Ccircle cx='65' cy='270' r='3'/%3E%3Ccircle cx='145' cy='185' r='3'/%3E%3Ccircle cx='220' cy='110' r='3'/%3E%3Ccircle cx='315' cy='135' r='3'/%3E%3Ccircle cx='410' cy='75' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600' fill='none'%3E%3Cg stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M35 540 C145 460 190 400 290 345 C390 290 470 280 560 205 C660 125 750 100 865 35' stroke='%235279ad' stroke-width='13'/%3E%3Cpath d='M145 460 C95 420 75 365 80 310 M145 460 C205 430 235 380 230 330 M290 345 C245 300 235 250 250 205 M290 345 C345 325 375 280 370 230 M390 290 C345 245 350 195 370 155 M390 290 C450 275 485 230 490 185 M560 205 C520 160 525 110 550 70 M560 205 C625 185 660 145 665 95 M700 130 C675 85 690 45 720 15' stroke='%235279ad' stroke-width='6'/%3E%3Cpath d='M80 310 C45 280 35 235 50 195 M230 330 C210 285 220 245 245 215 M250 205 C215 165 220 125 245 95 M370 230 C345 190 355 150 380 120 M370 155 C350 115 365 75 395 50 M490 185 C470 145 485 105 515 80 M550 70 C535 35 550 10 580 -10 M665 95 C650 55 670 20 700 -5' stroke='%237598c4' stroke-width='3.5'/%3E%3Cpath d='M145 460 C130 510 145 545 175 570 M230 330 C265 370 275 420 255 465 M290 345 C295 395 325 430 365 450 M390 290 C420 335 425 380 405 420 M490 185 C530 225 540 270 520 310 M560 205 C585 250 625 275 665 275 M700 130 C735 170 745 210 725 250' stroke='%237598c4' stroke-width='4'/%3E%3Cpath d='M175 570 C195 590 220 595 245 585 M255 465 C280 485 290 515 280 540 M365 450 C390 475 415 480 440 470 M405 420 C430 445 455 450 480 435 M520 310 C550 335 575 340 600 325 M665 275 C690 295 715 295 740 280 M725 250 C755 270 780 265 800 245' stroke='%235279ad' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Remove old CSS flower decorations */
+/* Remove previous flower decorations */
 .branch::before,
 .branch::after {
-  display: none;
   content: none;
 }
 
-/* Branches entering from outside the screen */
+/* Four large, irregular branches */
 .branch-one {
-  top: -190px;
-  left: -390px;
-  transform: rotate(8deg) scale(1.15);
+  top: -260px;
+  left: -480px;
+  transform: rotate(5deg) scale(1.1);
 }
 
 .branch-two {
-  top: -160px;
-  right: -400px;
-  transform: scaleX(-1) rotate(12deg) scale(1.1);
+  top: -240px;
+  right: -500px;
+  transform: scaleX(-1) rotate(8deg) scale(1.15);
 }
 
 .branch-three {
-  bottom: -240px;
-  left: -400px;
+  bottom: -300px;
+  left: -470px;
   transform: rotate(-12deg) scale(1.2);
 }
 
 .branch-four {
-  bottom: -230px;
-  right: -410px;
-  transform: scaleX(-1) rotate(-10deg) scale(1.15);
+  bottom: -280px;
+  right: -490px;
+  transform: scaleX(-1) rotate(-8deg) scale(1.15);
 }
 
 .branch-five {
   display: none;
 }
 
-/* Keep website content above branches */
 .app-shell {
   position: relative;
   z-index: 1;
 }
+
 
 
 
