@@ -149,9 +149,6 @@ function App() {
       <a className="brand" href="#"><span className="brand-mark">BFP</span><span><b>{t.title}</b><small>{t.subtitle}</small></span></a>
       <div className="header-actions">
         <button className="icon-btn language" onClick={() => setLang(lang === "ru" ? "en" : "ru")} title={t.language}><Globe2 size={17}/>{lang.toUpperCase()}</button>
-        {session
-          ? <button className="admin-btn" onClick={() => setAdminOpen(!adminOpen)}><Shield size={16}/>{t.admin}</button>
-          : <button className="admin-btn" onClick={() => setLoginOpen(true)}><Shield size={16}/>{t.admin}</button>}
       </div>
     </header>
 
