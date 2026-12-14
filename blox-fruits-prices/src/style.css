@@ -167,10 +167,10 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
   font-size: 12px;
   font-weight: 800;
   line-height: 1;
-  color: #10251f;
 
-  background: linear-gradient(135deg, #a7f3d0, #70cdbd);
-  border: 1px solid #b4f4dc;
+  color: #83b9f0;
+  background: #263b59;
+  border: 1px solid #536b91;
   box-shadow: 0 2px 8px #0005;
 
   animation: badge-change 0.3s ease;
