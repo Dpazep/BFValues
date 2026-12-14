@@ -252,6 +252,7 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
     display: none;
   }
 }
+
 /* Sakura branches background */
 .sakura-branches {
   position: fixed;
@@ -264,45 +265,75 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
 .branch {
   position: absolute;
   display: block;
-  width: 320px;
-  height: 200px;
+  width: 560px;
+  height: 350px;
   opacity: 0.48;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200' fill='none'%3E%3Cg stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 190 C65 150 93 120 143 91 S235 52 310 9' stroke='%235279ad' stroke-width='5'/%3E%3Cpath d='M65 150 C54 115 35 98 12 82 M65 150 C92 125 105 102 110 75' stroke='%237598c4' stroke-width='3'/%3E%3Cpath d='M143 91 C133 58 135 38 151 15 M143 91 C178 78 196 58 211 32' stroke='%23405f8b' stroke-width='3'/%3E%3Cpath d='M220 55 C211 29 218 16 237 4 M220 55 C250 49 267 35 279 17' stroke='%237598c4' stroke-width='2.5'/%3E%3Cpath d='M36 171 C25 148 24 133 30 116 M95 125 C82 103 83 88 91 70 M169 80 C174 58 187 45 204 35' stroke='%235279ad' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-size: contain;
 }
 
+/* Pink sakura blossoms */
+.branch::before,
+.branch::after {
+  content: "";
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 15%, #f2b5d0 0 16%, transparent 18%),
+    radial-gradient(ellipse at 83% 40%, #e9a1c3 0 16%, transparent 18%),
+    radial-gradient(ellipse at 70% 80%, #f5c5d9 0 16%, transparent 18%),
+    radial-gradient(ellipse at 30% 80%, #e9a1c3 0 16%, transparent 18%),
+    radial-gradient(ellipse at 17% 40%, #f2b5d0 0 16%, transparent 18%),
+    radial-gradient(circle at 50% 50%, #f8df9b 0 7%, transparent 9%);
+  filter: drop-shadow(0 0 5px #e9a1c355);
+}
+
+.branch::before {
+  top: 24%;
+  left: 30%;
+}
+
+.branch::after {
+  top: 58%;
+  left: 66%;
+  transform: scale(0.8);
+}
+
+/* Branches entering from outside the screen */
 .branch-one {
-  top: 5%;
-  left: 2%;
-  transform: rotate(5deg);
+  top: 0%;
+  left: -250px;
+  transform: rotate(8deg);
 }
 
 .branch-two {
-  top: 25%;
-  right: -5%;
+  top: 18%;
+  right: -270px;
   transform: rotate(155deg);
 }
 
 .branch-three {
-  top: 48%;
-  left: 4%;
-  transform: rotate(-15deg);
+  top: 45%;
+  left: -300px;
+  transform: rotate(-12deg);
 }
 
 .branch-four {
-  top: 68%;
-  right: 3%;
+  top: 65%;
+  right: -280px;
   transform: rotate(185deg);
 }
 
+/* Remove the branch in the middle */
 .branch-five {
-  top: 38%;
-  left: 42%;
-  transform: rotate(75deg) scale(0.8);
+  display: none;
 }
 
 .app-shell {
   position: relative;
   z-index: 1;
 }
+
