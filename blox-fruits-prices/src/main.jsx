@@ -44,6 +44,7 @@ const emptyForm = { name_ru: "", name_en: "", type: "fruit", value: "", image_ur
 function App() {
   const [lang, setLang] = useState("ru");
   const [items, setItems] = useState([]);
+  const [permanentItems, setPermanentItems] = useState({});
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const [sortOrder, setSortOrder] = useState("high");
@@ -213,8 +214,26 @@ function App() {
           ? <div className="empty-state"><div className="empty-icon">✦</div><h3>{t.noItems}</h3><p>{t.noItemsHint}</p></div>
           : <div className="item-grid">{filtered.map(item => <article className="item-card" key={item.id}>
               <div className="item-image">{item.image_url ? <img src={item.image_url} alt={lang === "ru" ? item.name_ru : item.name_en} loading="lazy"/> : <span>✦</span>}</div>
-              <div className="item-meta"><span className={`type-tag ${item.type}`}>{t[item.type]}</span>{item.value !== null && item.value !== undefined && <b className="value">{Number(item.value).toLocaleString(lang === "ru" ? "ru-RU" : "en-US")}</b>}</div>
+              <div className="item-meta"><span className={`type-tag ${item.type}`}>{t[item.type]}</span>{(permanentItems[item.id] ? item.permanent_value : item.value) != null && (
+  <b className="value">
+    {Number(permanentItems[item.id] ? item.permanent_value : item.value)
+      .toLocaleString(lang === "ru" ? "ru-RU" : "en-US")}
+  </b>
+)}</div>
               <h3>{(lang === "ru" ? item.name_ru : item.name_en) || item.name_en || item.name_ru}</h3>
+            {item.type === "fruit" && item.permanent_value != null && (
+  <button
+    className="permanent-button"
+    onClick={() => setPermanentItems(prev => ({
+      ...prev,
+      [item.id]: !prev[item.id]
+    }))}
+  >
+    {permanentItems[item.id]
+      ? (lang === "ru" ? "Обычный фрукт" : "Normal fruit")
+      : (lang === "ru" ? "Перманент" : "Permanent")}
+  </button>
+)}
               {session && <div className="card-tools"><button onClick={() => {startEdit(item);setAdminOpen(true)}}><Pencil size={14}/>{t.edit}</button><button onClick={() => deleteItem(item.id)}><Trash2 size={14}/>{t.delete}</button></div>}
             </article>)}</div>}
       </section>
