@@ -69,7 +69,8 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
   width:100%;
   display:flex;
   align-items:center;
-  justify-content:space-between;
+  justify-content:center;
+  gap:16px;
   background:#1a2539;
   color:#eef2ff;
   border:1px solid #82dfc3;
