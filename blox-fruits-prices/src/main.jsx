@@ -46,6 +46,7 @@ function App() {
   const [items, setItems] = useState([]);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
+  const [sortOrder, setSortOrder] = useState("high");
   const [loading, setLoading] = useState(Boolean(supabase));
   const [session, setSession] = useState(null);
   const [adminOpen, setAdminOpen] = useState(false);
@@ -74,10 +75,29 @@ function App() {
 
   useEffect(() => { loadItems(); }, []);
 
-  const filtered = useMemo(() => items.filter(item => {
-    const name = `${item.name_ru || ""} ${item.name_en || ""}`.toLowerCase();
-    return name.includes(query.toLowerCase()) && (filter === "all" || item.type === filter);
-  }), [items, query, filter]);
+  const filtered = useMemo(() => {
+  return items
+    .filter(item => {
+      const name = `${item.name_ru || ""} ${item.name_en || ""}`.toLowerCase();
+      return name.includes(query.toLowerCase()) &&
+        (filter === "all" || item.type === filter);
+    })
+    .sort((a, b) => {
+      const priceA = Number(a.value);
+      const priceB = Number(b.value);
+
+      const hasA = a.value !== null && a.value !== undefined && a.value !== "";
+      const hasB = b.value !== null && b.value !== undefined && b.value !== "";
+
+      if (!hasA && !hasB) return 0;
+      if (!hasA) return 1;
+      if (!hasB) return -1;
+
+      return sortOrder === "high"
+        ? priceB - priceA
+        : priceA - priceB;
+    });
+}, [items, query, filter, sortOrder]);
 
   async function signIn(e) {
     e.preventDefault(); setError("");
@@ -149,6 +169,20 @@ function App() {
         <nav className="filters">
           {types.map(([key, label]) => <button key={key} className={filter === key ? "filter active" : "filter"} onClick={() => setFilter(key)}>{label}</button>)}
         </nav>
+        <div className="sort-control">
+  <label>{lang === "ru" ? "Сортировка:" : "Sort by:"}</label>
+  <select
+    value={sortOrder}
+    onChange={e => setSortOrder(e.target.value)}
+  >
+    <option value="high">
+      {lang === "ru" ? "Сначала дорогие" : "Highest price first"}
+    </option>
+    <option value="low">
+      {lang === "ru" ? "Сначала дешёвые" : "Lowest price first"}
+    </option>
+  </select>
+</div>
 
         {!supabase && <div className="notice"><b>Настройка базы данных</b><span>{t.setup}</span></div>}
         {loading ? <div className="empty">{t.loading}</div> : filtered.length === 0
