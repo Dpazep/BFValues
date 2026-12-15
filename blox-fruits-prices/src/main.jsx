@@ -6,21 +6,26 @@ import "./style.css";
 function getImageGlow(img) {
   try {
     const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    const ctx = canvas.getContext("2d", {
+      willReadFrequently: true
+    });
 
-    canvas.width = 20;
-    canvas.height = 20;
-    ctx.drawImage(img, 0, 0, 20, 20);
+    canvas.width = 30;
+    canvas.height = 30;
 
-    const pixels = ctx.getImageData(0, 0, 20, 20).data;
+    ctx.drawImage(img, 0, 0, 30, 30);
+
+    const pixels = ctx.getImageData(0, 0, 30, 30).data;
 
     let r = 0, g = 0, b = 0, count = 0;
 
     for (let i = 0; i < pixels.length; i += 4) {
       if (pixels[i + 3] < 100) continue;
 
-      const brightness = (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3;
-      if (brightness < 25) continue;
+      const brightness =
+        (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3;
+
+      if (brightness < 35) continue;
 
       r += pixels[i];
       g += pixels[i + 1];
@@ -30,11 +35,19 @@ function getImageGlow(img) {
 
     if (!count) return "rgba(80, 120, 180, 0.3)";
 
-    return `rgba(${Math.round(r / count)}, ${Math.round(g / count)}, ${Math.round(b / count)}, 0.35)`;
-  } catch {
+    return `rgba(
+      ${Math.round(r / count)},
+      ${Math.round(g / count)},
+      ${Math.round(b / count)},
+      0.5
+    )`;
+
+  } catch (error) {
+    console.error("Не удалось определить цвет изображения:", error);
     return "rgba(80, 120, 180, 0.3)";
   }
 }
+
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
@@ -285,6 +298,7 @@ function App() {
   {((item.type === "fruit" && (permanentItems[item.id] ?? showPermanent) && item.permanent_image_url) || item.image_url)
   ? (
     <img
+      crossOrigin="anonymous"
       src={
         item.type === "fruit" &&
         (permanentItems[item.id] ?? showPermanent) &&
@@ -294,9 +308,11 @@ function App() {
       }
       alt={lang === "ru" ? item.name_ru : item.name_en}
       loading="lazy"
-      onLoad={() => {
-  console.log("ИЗОБРАЖЕНИЕ ЗАГРУЗИЛОСЬ");
-}}
+      onLoad={e => {
+        const color = getImageGlow(e.currentTarget);
+        e.currentTarget.parentElement.style.setProperty("--fruit-glow", color);
+        console.log("Цвет свечения:", color);
+      }}
     />
   )
   : <span>✦</span>}
