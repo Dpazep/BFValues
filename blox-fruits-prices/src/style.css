@@ -15,7 +15,7 @@ body {
       rgba(5, 15, 35, 0.35),
       rgba(5, 15, 35, 0.48)
     ),
-    url("/lake-background.webp") center center / cover fixed no-repeat;
+    url("/lake-background.webp") center center / cover scroll no-repeat;
 }
 
 @media (max-width: 600px) {
