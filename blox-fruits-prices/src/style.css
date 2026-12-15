@@ -10,6 +10,7 @@ body {
   position: relative;
   overflow-x: hidden;
   background: #071329;
+  z-index: 0;
 }
 
 body::before {
