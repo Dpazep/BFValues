@@ -343,13 +343,15 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
 }
 
 .global-mode-switch.normal {
-  background: linear-gradient(110deg, #087fbd, #2548a8);
-  box-shadow: 0 0 12px rgba(30, 130, 255, 0.2);
+  background: linear-gradient(110deg, #244b70, #293e70);
+  box-shadow: none;
+  border-color: rgba(130, 170, 220, 0.22);
 }
 
 .global-mode-switch.permanent {
-  background: linear-gradient(110deg, #7136bd, #244caa);
-  box-shadow: 0 0 14px rgba(140, 80, 255, 0.3);
+  background: linear-gradient(110deg, #49376f, #293e70);
+  box-shadow: none;
+  border-color: rgba(150, 130, 220, 0.25);
 }
 
 .global-mode-knob {
