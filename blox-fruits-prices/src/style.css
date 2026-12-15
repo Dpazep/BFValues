@@ -413,3 +413,25 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
     transform: translate3d(var(--drift), 110vh, 0);
   }
 }
+/* Тонкая полоса прокрутки */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #42658a #071329;
+}
+
+html::-webkit-scrollbar {
+  width: 6px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #071329;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: #42658a;
+  border-radius: 10px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: #65d8c0;
+}
