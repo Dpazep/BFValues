@@ -188,6 +188,22 @@ function App() {
   const types = [
     ["all", t.all], ["fruit", t.fruits], ["skin", t.skins], ["gamepass", t.passes]
   ];
+  const [columns, setColumns] = useState(
+  window.innerWidth <= 680 ? 2 :
+  window.innerWidth <= 950 ? 4 : 5
+);
+
+useEffect(() => {
+  function updateColumns() {
+    setColumns(
+      window.innerWidth <= 680 ? 2 :
+      window.innerWidth <= 950 ? 4 : 5
+    );
+  }
+
+  window.addEventListener("resize", updateColumns);
+  return () => window.removeEventListener("resize", updateColumns);
+}, []);
 
   return <>
   {/*
