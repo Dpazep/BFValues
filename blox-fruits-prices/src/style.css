@@ -372,5 +372,9 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
   left: 12px;
   right: 38px;
 }
-
+.item-image .mode-badge.permanent {
+  background: linear-gradient(110deg, #49376f, #293e70);
+  border-color: rgba(150, 130, 220, 0.25);
+  color: #ffffff;
+}
 
