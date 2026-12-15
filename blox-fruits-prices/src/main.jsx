@@ -190,7 +190,8 @@ function App() {
   ];
 
   return <>
-  <div className="sakura-petals" aria-hidden="true">
+  {/*
+<div className="sakura-petals" aria-hidden="true">
     <span className="sakura-petal" style={{"--left":"5%", "--duration":"18s", "--delay":"-4s"}} />
     <span className="sakura-petal" style={{"--left":"18%", "--duration":"23s", "--delay":"-12s"}} />
     <span className="sakura-petal" style={{"--left":"32%", "--duration":"20s", "--delay":"-7s"}} />
@@ -198,7 +199,8 @@ function App() {
     <span className="sakura-petal" style={{"--left":"61%", "--duration":"19s", "--delay":"-9s"}} />
     <span className="sakura-petal" style={{"--left":"76%", "--duration":"22s", "--delay":"-14s"}} />
     <span className="sakura-petal" style={{"--left":"91%", "--duration":"24s", "--delay":"-5s"}} />
-  </div>
+</div>
+*/}
   <div className="app-shell">
     <header className="topbar">
       <a className="brand" href="#"><span className="brand-mark">BFP</span><span><b>{t.title}</b><small>{t.subtitle}</small></span></a>
