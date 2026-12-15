@@ -9,19 +9,21 @@ body {
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
+  background: #071329;
+}
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     linear-gradient(
       rgba(5, 15, 35, 0.35),
       rgba(5, 15, 35, 0.48)
     ),
-    url("/lake-background.webp") center center / cover scroll no-repeat;
-}
-
-@media (max-width: 600px) {
-  body {
-    background-attachment: scroll;
-  }
+    url("/lake-background.webp") center center / cover no-repeat;
 }
 button,input,select{font:inherit}button{cursor:pointer}.app-shell{max-width:1240px;margin:auto;padding:0 34px}
 .topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
