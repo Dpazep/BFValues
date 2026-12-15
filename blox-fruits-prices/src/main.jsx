@@ -45,6 +45,7 @@ function App() {
   const [lang, setLang] = useState("ru");
   const [items, setItems] = useState([]);
   const [permanentItems, setPermanentItems] = useState({});
+  const [showPermanent, setShowPermanent] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const [sortOrder, setSortOrder] = useState("high");
@@ -185,43 +186,53 @@ function App() {
         <nav className="filters">
           {types.map(([key, label]) => <button key={key} className={filter === key ? "filter active" : "filter"} onClick={() => setFilter(key)}>{label}</button>)}
         </nav>
-        <div className="sort-control">
-  <label>{lang === "ru" ? "Сортировка:" : "Sort by:"}</label>
-  <div className="custom-sort">
-  <button
-    className="sort-button"
-    onClick={() => setSortOpen(!sortOpen)}
-  >
-    {sortOrder === "high"
-      ? (lang === "ru" ? "Сначала дорогие" : "Highest price first")
-      : (lang === "ru" ? "Сначала дешёвые" : "Lowest price first")}
-    <span className={sortOpen ? "arrow rotated" : "arrow"}>⌄</span>
-  </button>
-
-  {sortOpen && (
-    <div className="sort-menu">
+        <div className="catalog-controls">
+  <div className="sort-control">
+    <label>{lang === "ru" ? "Сортировка:" : "Sort by:"}</label>
+    <div className="custom-sort">
       <button
-        className={sortOrder === "high" ? "active" : ""}
-        onClick={() => {
-          setSortOrder("high");
-          setSortOpen(false);
-        }}
+        className="sort-button"
+        onClick={() => setSortOpen(!sortOpen)}
       >
-        {lang === "ru" ? "Сначала дорогие" : "Highest price first"}
+        {sortOrder === "high"
+          ? (lang === "ru" ? "Сначала дорогие" : "Highest price first")
+          : (lang === "ru" ? "Сначала дешёвые" : "Lowest price first")}
+        <span className={sortOpen ? "arrow rotated" : "arrow"}>⌄</span>
       </button>
 
-      <button
-        className={sortOrder === "low" ? "active" : ""}
-        onClick={() => {
-          setSortOrder("low");
-          setSortOpen(false);
-        }}
-      >
-        {lang === "ru" ? "Сначала дешёвые" : "Lowest price first"}
-      </button>
+      {sortOpen && (
+        <div className="sort-menu">
+          <button
+            className={sortOrder === "high" ? "active" : ""}
+            onClick={() => {
+              setSortOrder("high");
+              setSortOpen(false);
+            }}
+          >
+            {lang === "ru" ? "Сначала дорогие" : "Highest price first"}
+          </button>
+
+          <button
+            className={sortOrder === "low" ? "active" : ""}
+            onClick={() => {
+              setSortOrder("low");
+              setSortOpen(false);
+            }}
+          >
+            {lang === "ru" ? "Сначала дешёвые" : "Lowest price first"}
+          </button>
+        </div>
+      )}
     </div>
-  )}
-</div>
+  </div>
+
+  <button
+    className={`global-mode-switch ${showPermanent ? "permanent" : "normal"}`}
+    onClick={() => setShowPermanent(!showPermanent)}
+  >
+    <span className="global-mode-knob" />
+    <span>{showPermanent ? "PERMANENT" : "NORMAL"}</span>
+  </button>
 </div>
         {!supabase && <div className="notice"><b>Настройка базы данных</b><span>{t.setup}</span></div>}
         {loading ? <div className="empty">{t.loading}</div> : filtered.length === 0
@@ -230,16 +241,16 @@ function App() {
               <div className="item-image">
   {item.type === "fruit" && (
     <span
-      key={permanentItems[item.id] ? "P" : "N"}
-      className={`mode-badge ${permanentItems[item.id] ? "permanent" : "normal"}`}
+      key={showPermanent ? "P" : "N"}
+      className={`mode-badge ${showPermanent ? "permanent" : "normal"}`}
     >
-      {permanentItems[item.id] ? "P" : "N"}
+      {showPermanent ? "P" : "N"}
     </span>
   )}
 
-  {(permanentItems[item.id] && item.permanent_image_url) || item.image_url
+  {(showPermanent && item.type === "fruit" && item.permanent_image_url) || item.image_url
     ? <img
-        src={permanentItems[item.id] && item.permanent_image_url
+        src={showPermanent && item.type === "fruit" && item.permanent_image_url
           ? item.permanent_image_url
           : item.image_url}
         alt={lang === "ru" ? item.name_ru : item.name_en}
@@ -247,12 +258,21 @@ function App() {
       />
     : <span>✦</span>}
 </div>
-              <div className="item-meta"><span className={`type-tag ${item.type}`}>{t[item.type]}</span>{(permanentItems[item.id] ? item.permanent_value : item.value) != null && (
-  <b className="value">
-    {Number(permanentItems[item.id] ? item.permanent_value : item.value)
-      .toLocaleString(lang === "ru" ? "ru-RU" : "en-US")}
-  </b>
-)}</div>
+              <div className="item-meta">
+  <span className={`type-tag ${item.type}`}>{t[item.type]}</span>
+
+  {(showPermanent && item.type === "fruit"
+    ? item.permanent_value
+    : item.value) != null && (
+    <b className="value">
+      {Number(
+        showPermanent && item.type === "fruit"
+          ? item.permanent_value
+          : item.value
+      ).toLocaleString(lang === "ru" ? "ru-RU" : "en-US")}
+    </b>
+  )}
+</div>
               <h3>{(lang === "ru" ? item.name_ru : item.name_en) || item.name_en || item.name_ru}</h3>
             {item.type === "fruit" && item.permanent_value != null && (
   <button
