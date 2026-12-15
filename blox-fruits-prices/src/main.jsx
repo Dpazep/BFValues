@@ -192,7 +192,7 @@ function App() {
   window.innerWidth <= 680 ? 2 :
   window.innerWidth <= 950 ? 4 : 5
 );
-
+const [visibleCount, setVisibleCount] = useState(30);
 useEffect(() => {
   function updateColumns() {
     setColumns(
@@ -200,11 +200,30 @@ useEffect(() => {
       window.innerWidth <= 950 ? 4 : 5
     );
   }
-
   window.addEventListener("resize", updateColumns);
   return () => window.removeEventListener("resize", updateColumns);
 }, []);
+  useEffect(() => {
+  setVisibleCount(30);
+}, [query, filter, sortOrder, items]);
 
+  useEffect(() => {
+  function handleScroll() {
+    const nearBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 600;
+
+    if (nearBottom) {
+      setVisibleCount(prev =>
+        Math.min(prev + 20, filtered.length)
+      );
+    }
+  }
+
+  window.addEventListener("scroll", handleScroll);
+  return () => window.removeEventListener("scroll", handleScroll);
+}, [filtered.length]);
+  
   return <>
   {/*
 <div className="sakura-petals" aria-hidden="true">
@@ -295,7 +314,7 @@ useEffect(() => {
         {!supabase && <div className="notice"><b>Настройка базы данных</b><span>{t.setup}</span></div>}
         {loading ? <div className="empty">{t.loading}</div> : filtered.length === 0
           ? <div className="empty-state"><div className="empty-icon">✦</div><h3>{t.noItems}</h3><p>{t.noItemsHint}</p></div>
-          : <div className="item-grid">{filtered.map(item => <article className="item-card" key={item.id}>
+          : <div className="item-grid">{filtered.slice(0, visibleCount).map(item => <article className="item-card" key={item.id}>
               <div className="item-image">
   {item.type === "fruit" && (
     <span
