@@ -87,17 +87,16 @@ button,input,select{font:inherit}button{cursor:pointer}.app-shell{max-width:1240
 
 .item-meta .value{
   min-width:0;
-  max-width:65%;
+  max-width:70%;
   text-align:right;
-  overflow-wrap:anywhere;
-  word-break:break-all;
+  white-space:nowrap;
+  font-size:clamp(7px, 2.5vw, 12px);
 }.type-tag{font-size:9px;text-transform:uppercase;letter-spacing:1px;font-weight:800;padding:4px 7px;border-radius:5px;background:#ffffff12;color:#b8c5dc}.type-tag.fruit{color:#8ce5c5;background:#8ce5c51a}.type-tag.skin{color:#b8a5ff;background:#b8a5ff1a}.type-tag.gamepass{color:#f4c77c;background:#f4c77c1a}.value{
   font-size:12px;
   color:#b4f4dc;
   max-width:100%;
   min-width:0;
-  overflow-wrap:anywhere;
-  word-break:break-word;
+  white-space:nowrap;
   box-sizing:border-box;
 }.item-card h3{font-size:14px;margin:0;font-weight:700;overflow-wrap:anywhere}.empty-state,.empty{padding:70px 20px;text-align:center;color:#8e9db7}.empty-icon{font-size:32px;color:#85e0c1}.empty-state h3{color:#eaf0fc;margin:14px 0 6px;font:700 20px 'Space Grotesk'}.empty-state p{font-size:13px;margin:0}.card-tools{display:flex;gap:8px;margin-top:12px}.card-tools button,.admin-list button{display:flex;align-items:center;gap:5px;border:0;background:#ffffff10;color:#aebbd2;padding:6px 8px;border-radius:7px;font-size:10px}
 footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:center;gap:10px;color:#9aa8c0;font-size:12px}.brand-mark.small{width:27px;height:27px;border-radius:8px;font-size:10px}.footer-note{margin-left:auto;color:#66758f;font-size:11px}
