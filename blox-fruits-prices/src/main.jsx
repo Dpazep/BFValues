@@ -227,12 +227,15 @@ function App() {
   </div>
 
   <button
-    className={`global-mode-switch ${showPermanent ? "permanent" : "normal"}`}
-    onClick={() => setShowPermanent(!showPermanent)}
-  >
-    <span className="global-mode-knob" />
-    <span>{showPermanent ? "PERMANENT" : "NORMAL"}</span>
-  </button>
+  className={`global-mode-switch ${showPermanent ? "permanent" : "normal"}`}
+  onClick={() => {
+    setShowPermanent(prev => !prev);
+    setPermanentItems({});
+  }}
+>
+  <span className="global-mode-knob" />
+  <span>{showPermanent ? "PERMANENT" : "NORMAL"}</span>
+</button>
 </div>
         {!supabase && <div className="notice"><b>Настройка базы данных</b><span>{t.setup}</span></div>}
         {loading ? <div className="empty">{t.loading}</div> : filtered.length === 0
