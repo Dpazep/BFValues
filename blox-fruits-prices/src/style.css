@@ -3,19 +3,25 @@
 * {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
   min-width: 320px;
-  background: radial-gradient(
-    ellipse at 50% -20%,
-    #263c68 0%,
-    #111a2b 40%,
-    #0d1220 75%
-  );
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
+
+  background:
+    linear-gradient(
+      rgba(5, 15, 35, 0.35),
+      rgba(5, 15, 35, 0.48)
+    ),
+    url("/lake-background.webp") center center / cover fixed no-repeat;
+}
+
+@media (max-width: 600px) {
+  body {
+    background-attachment: scroll;
+  }
 }
 button,input,select{font:inherit}button{cursor:pointer}.app-shell{max-width:1240px;margin:auto;padding:0 34px}
 .topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
@@ -283,70 +289,6 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
     animation: none;
     display: none;
   }
-}
-
-
-
-
-/* Natural sakura branches */
-.sakura-branches {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
-}
-
-
-
-.branch {
-  position: absolute;
-  display: block;
-  width: 950px;
-  height: 650px;
-  opacity: 0.43;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20400%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%235279ad%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20stroke-width%3D%2217%22%20d%3D%22M8%20382Q125%20250%20225%20220T590%2012%22%2F%3E%3Cpath%20stroke-width%3D%227%22%20d%3D%22M105%20305Q58%20225%2075%20185M145%20270Q205%20235%20190%20145M225%20220Q185%20175%20215%2092M285%20190Q350%20175%20340%2092M365%20150Q330%20105%20375%2038M435%20105Q510%20112%20515%2040M505%2065Q485%2035%20530%200%22%2F%3E%3Cpath%20stroke-width%3D%223.5%22%20d%3D%22M75%20185Q38%20132%2050%20105M190%20145Q165%20115%20195%2065M215%2092Q190%2062%20222%2015M340%2092Q330%2060%20370%2018M375%2038Q370%2015%20405%20-8M515%2040Q545%205%20565%200M145%20270Q125%20340%20165%20360M225%20220Q260%20290%20245%20320M365%20150Q430%20195%20465%20188M435%20105Q500%20150%20535%20140%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23e9a9c5%22%20stroke%3D%22%23f8d8e6%22%20stroke-width%3D%221%22%3E%3Cg%20id%3D%22f%22%3E%3Ccircle%20cy%3D%22-7%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%227%22%20r%3D%225%22%2F%3E%3Ccircle%20cy%3D%227%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22-7%22%20r%3D%225%22%2F%3E%3Ccircle%20r%3D%222%22%20fill%3D%22%23fff0d5%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cuse%20href%3D%22%23f%22%20x%3D%2275%22%20y%3D%22185%22%2F%3E%3Cuse%20href%3D%22%23f%22%20x%3D%22195%22%20y%3D%22145%22%2F%3E%3Cuse%20href%3D%22%23f%22%20x%3D%22340%22%20y%3D%2292%22%2F%3E%3Cuse%20href%3D%22%23f%22%20x%3D%22515%22%20y%3D%2240%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-}
-
-
-
-.branch-one {
-  top: -260px;
-  left: -480px;
-  transform: rotate(5deg) scale(1.1);
-}
-
-.branch-two {
-  top: -240px;
-  right: -500px;
-  transform: scaleX(-1) rotate(8deg) scale(1.15);
-}
-
-.branch-three {
-  bottom: -300px;
-  left: -470px;
-  transform: rotate(-12deg) scale(1.2);
-}
-
-.branch-four {
-  bottom: -280px;
-  right: -490px;
-  transform: scaleX(-1) rotate(-8deg) scale(1.15);
-}
-
-
-
-
-
-.branch-five {
-  display: none;
-}
-
-.app-shell {
-  position: relative;
-  z-index: 1;
 }
 .catalog-controls {
   display: flex;
