@@ -380,4 +380,7 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
   border-color: rgba(150, 130, 220, 0.25);
   color: #ffffff;
 }
-
+.item-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 280px;
+}
