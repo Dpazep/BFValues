@@ -3,7 +3,38 @@ import { createRoot } from "react-dom/client";
 import { createClient } from "@supabase/supabase-js";
 import { Search, Globe2, Shield, Plus, Pencil, Trash2, LogOut, X, Menu } from "lucide-react";
 import "./style.css";
+function getImageGlow(img) {
+  try {
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
+    canvas.width = 20;
+    canvas.height = 20;
+    ctx.drawImage(img, 0, 0, 20, 20);
+
+    const pixels = ctx.getImageData(0, 0, 20, 20).data;
+
+    let r = 0, g = 0, b = 0, count = 0;
+
+    for (let i = 0; i < pixels.length; i += 4) {
+      if (pixels[i + 3] < 100) continue;
+
+      const brightness = (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3;
+      if (brightness < 25) continue;
+
+      r += pixels[i];
+      g += pixels[i + 1];
+      b += pixels[i + 2];
+      count++;
+    }
+
+    if (!count) return "rgba(80, 120, 180, 0.3)";
+
+    return `rgba(${Math.round(r / count)}, ${Math.round(g / count)}, ${Math.round(b / count)}, 0.35)`;
+  } catch {
+    return "rgba(80, 120, 180, 0.3)";
+  }
+}
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
@@ -251,8 +282,9 @@ function App() {
 </span>
   )}
 
-  {(item.type === "fruit" && (permanentItems[item.id] ?? showPermanent) && item.permanent_image_url) || item.image_url
-  ? <img
+  {((item.type === "fruit" && (permanentItems[item.id] ?? showPermanent) && item.permanent_image_url) || item.image_url)
+  ? (
+    <img
       src={
         item.type === "fruit" &&
         (permanentItems[item.id] ?? showPermanent) &&
@@ -262,7 +294,12 @@ function App() {
       }
       alt={lang === "ru" ? item.name_ru : item.name_en}
       loading="lazy"
+      onLoad={e => {
+        const color = getImageGlow(e.currentTarget);
+        e.currentTarget.parentElement.style.setProperty("--fruit-glow", color);
+      }}
     />
+  )
   : <span>✦</span>}
                 </div>
              <div className="item-meta">
