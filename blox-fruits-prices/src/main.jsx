@@ -296,6 +296,7 @@ function App() {
       loading="lazy"
       onLoad={e => {
         const color = getImageGlow(e.currentTarget);
+        console.log("Цвет свечения:", color);
         e.currentTarget.parentElement.style.setProperty("--fruit-glow", color);
       }}
     />
