@@ -236,6 +236,21 @@ useEffect(() => {
     <span className="sakura-petal" style={{"--left":"91%", "--duration":"24s", "--delay":"-5s"}} />
 </div>
 */}
+    <div className="snowfall" aria-hidden="true">
+  {Array.from({ length: 14 }, (_, i) => (
+    <span
+      key={i}
+      className="snowflake"
+      style={{
+        "--left": `${(i * 37) % 100}%`,
+        "--duration": `${12 + (i % 6) * 3}s`,
+        "--delay": `${-(i * 2)}s`,
+        "--size": `${3 + (i % 3)}px`,
+        "--drift": `${i % 2 === 0 ? 35 : -35}px`
+      }}
+    />
+  ))}
+</div>
   <div className="app-shell">
     <header className="topbar">
       <a className="brand" href="#"><span className="brand-mark">BFP</span><span><b>{t.title}</b><small>{t.subtitle}</small></span></a>
