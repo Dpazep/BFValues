@@ -339,7 +339,7 @@ footer{height:75px;border-top:1px solid #ffffff12;display:flex;align-items:cente
   letter-spacing: 0.6px;
   cursor: pointer;
   transition: background 0.3s, box-shadow 0.3s;
-  transform: translateY(-12px);
+  transform: translateY(-11px);
 }
 
 .global-mode-switch.normal {
