@@ -55,7 +55,7 @@ const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabase
 const copy = {
   ru: {
     title: "Blox Fruits Prise", subtitle: "Каталог цен и предметов",
-    search: "Найти предмет...", all: "Все предметы", fruits: "Фрукты", skins: "Скины", passes: "Геймпассы",
+    search: "Найти предмет...", all: "Все предметы", fruits: "Фрукты", skins: "Скины", passes: "Геймпассы", other: "Другое",
     noItems: "Пока нет предметов", noItemsHint: "Проверенные предметы появятся здесь после добавления в каталог.",
     admin: "Админ-панель", signIn: "Войти", email: "Электронная почта", password: "Пароль",
     signOut: "Выйти", add: "Добавить предмет", edit: "Изменить", delete: "Удалить",
@@ -69,7 +69,7 @@ const copy = {
   },
   en: {
     title: "Blox Fruits Prise", subtitle: "Items & values catalog",
-    search: "Search items...", all: "All items", fruits: "Fruits", skins: "Skins", passes: "Gamepasses",
+    search: "Search items...", all: "All items", fruits: "Fruits", skins: "Skins", passes: "Gamepasses", other: "Other",
     noItems: "No items yet", noItemsHint: "Verified items will appear here after they are added to the catalog.",
     admin: "Admin panel", signIn: "Sign in", email: "Email", password: "Password",
     signOut: "Sign out", add: "Add item", edit: "Edit", delete: "Delete",
@@ -186,8 +186,12 @@ function App() {
   }
 
   const types = [
-    ["all", t.all], ["fruit", t.fruits], ["skin", t.skins], ["gamepass", t.passes]
-  ];
+  ["all", t.all],
+  ["fruit", t.fruits],
+  ["skin", t.skins],
+  ["gamepass", t.passes],
+  ["other", t.other]
+];
   const [columns, setColumns] = useState(
   window.innerWidth <= 680 ? 2 :
   window.innerWidth <= 950 ? 4 : 5
