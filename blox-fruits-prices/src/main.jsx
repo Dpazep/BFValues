@@ -241,32 +241,36 @@ function App() {
               <div className="item-image">
   {item.type === "fruit" && (
     <span
-      key={showPermanent ? "P" : "N"}
-      className={`mode-badge ${showPermanent ? "permanent" : "normal"}`}
-    >
-      {showPermanent ? "P" : "N"}
-    </span>
+  key={(permanentItems[item.id] ?? showPermanent) ? "P" : "N"}
+  className={`mode-badge ${(permanentItems[item.id] ?? showPermanent) ? "permanent" : "normal"}`}
+>
+  {(permanentItems[item.id] ?? showPermanent) ? "P" : "N"}
+</span>
   )}
 
-  {(showPermanent && item.type === "fruit" && item.permanent_image_url) || item.image_url
-    ? <img
-        src={showPermanent && item.type === "fruit" && item.permanent_image_url
+  {(item.type === "fruit" && (permanentItems[item.id] ?? showPermanent) && item.permanent_image_url) || item.image_url
+  ? <img
+      src={
+        item.type === "fruit" &&
+        (permanentItems[item.id] ?? showPermanent) &&
+        item.permanent_image_url
           ? item.permanent_image_url
-          : item.image_url}
-        alt={lang === "ru" ? item.name_ru : item.name_en}
-        loading="lazy"
-      />
-    : <span>✦</span>}
-</div>
-              <div className="item-meta">
+          : item.image_url
+      }
+      alt={lang === "ru" ? item.name_ru : item.name_en}
+      loading="lazy"
+    />
+  : <span>✦</span>}
+                </div>
+             <div className="item-meta">
   <span className={`type-tag ${item.type}`}>{t[item.type]}</span>
 
-  {(showPermanent && item.type === "fruit"
+  {(item.type === "fruit" && (permanentItems[item.id] ?? showPermanent)
     ? item.permanent_value
     : item.value) != null && (
     <b className="value">
       {Number(
-        showPermanent && item.type === "fruit"
+        item.type === "fruit" && (permanentItems[item.id] ?? showPermanent)
           ? item.permanent_value
           : item.value
       ).toLocaleString(lang === "ru" ? "ru-RU" : "en-US")}
@@ -274,15 +278,16 @@ function App() {
   )}
 </div>
               <h3>{(lang === "ru" ? item.name_ru : item.name_en) || item.name_en || item.name_ru}</h3>
-            {item.type === "fruit" && item.permanent_value != null && (
+
+{item.type === "fruit" && item.permanent_value != null && (
   <button
     className="permanent-button"
     onClick={() => setPermanentItems(prev => ({
       ...prev,
-      [item.id]: !prev[item.id]
+      [item.id]: !(prev[item.id] ?? showPermanent)
     }))}
   >
-    {permanentItems[item.id]
+    {(permanentItems[item.id] ?? showPermanent)
       ? (lang === "ru" ? "Обычный фрукт" : "Normal fruit")
       : (lang === "ru" ? "Перманент" : "Permanent")}
   </button>
