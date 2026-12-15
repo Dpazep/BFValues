@@ -294,11 +294,9 @@ function App() {
       }
       alt={lang === "ru" ? item.name_ru : item.name_en}
       loading="lazy"
-      onLoad={e => {
-        const color = getImageGlow(e.currentTarget);
-        console.log("Цвет свечения:", color);
-        e.currentTarget.parentElement.style.setProperty("--fruit-glow", color);
-      }}
+      onLoad={() => {
+  console.log("ИЗОБРАЖЕНИЕ ЗАГРУЗИЛОСЬ");
+}}
     />
   )
   : <span>✦</span>}
