@@ -266,7 +266,11 @@ useEffect(() => {
     <main>
       <section className="hero">
         <div className="eyebrow">COMMUNITY ITEM CATALOG</div>
-        <h1>{lang === "ru" ? "«DP - Реальные цены»" : "«DP - real prices»"}</h1>
+        <h1>
+  {lang === "ru"
+    ? "Drazer Prise — Цены и стоимость Blox Fruits"
+    : "Drazer Prise — Blox Fruits Prices & Values"}
+</h1>
         <p>{lang === "ru" ? "Ищи фрукты, скины и геймпассы в едином каталоге." : "Find fruits, skins and gamepasses in one simple catalog."}</p>
         <div className="search-wrap"><Search size={19}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder={t.search}/><kbd>⌕</kbd></div>
       </section>
