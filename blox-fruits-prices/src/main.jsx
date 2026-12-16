@@ -95,6 +95,7 @@ function App() {
   const [sortOrder, setSortOrder] = useState("high");
   const [sortOpen, setSortOpen] = useState(false);
   const [loading, setLoading] = useState(Boolean(supabase));
+  const [loadError, setLoadError] = useState(false);
   const [session, setSession] = useState(null);
   const [adminOpen, setAdminOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
@@ -113,12 +114,50 @@ function App() {
   }, []);
 
   async function loadItems() {
-    if (!supabase) { setLoading(false); return; }
-    setLoading(true);
-    const { data, error: loadError } = await supabase.from("items").select("*").order("sort_order").order("name_en");
-    if (!loadError) setItems(data || []);
+  if (!supabase) {
     setLoading(false);
+    return;
   }
+
+  setLoading(true);
+  setLoadError(false);
+
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const timeout = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Request timeout")), 10000)
+      );
+
+      const request = supabase
+        .from("items")
+        .select("*")
+        .order("sort_order")
+        .order("name_en");
+
+      const { data, error } = await Promise.race([
+        request,
+        timeout
+      ]);
+
+      if (error) throw error;
+
+      setItems(data || []);
+      setLoadError(false);
+      setLoading(false);
+      return;
+
+    } catch (error) {
+      console.error(`Ошибка загрузки каталога (${attempt}/2):`, error);
+
+      if (attempt === 1) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+      }
+    }
+  }
+
+  setLoadError(true);
+  setLoading(false);
+}
 
   useEffect(() => { loadItems(); }, []);
 
@@ -335,7 +374,15 @@ useEffect(() => {
 </button>
 </div>
         {!supabase && <div className="notice"><b>Настройка базы данных</b><span>{t.setup}</span></div>}
-        {loading ? <div className="empty">{t.loading}</div> : filtered.length === 0
+        {loading ? (
+  <div className="empty">{t.loading}</div>
+) : loadError ? (
+  <div className="empty-state">
+    <h3>Не удалось загрузить каталог</h3>
+    <p>Проверь подключение и попробуй ещё раз.</p>
+    <button onClick={loadItems}>Повторить загрузку</button>
+  </div>
+) : filtered.length === 0
           ? <div className="empty-state"><div className="empty-icon">✦</div><h3>{t.noItems}</h3><p>{t.noItemsHint}</p></div>
           : <div className="item-grid">{filtered.slice(0, visibleCount).map(item => <article className="item-card" key={item.id}>
               <div className="item-image">
