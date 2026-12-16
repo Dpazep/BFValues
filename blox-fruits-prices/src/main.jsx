@@ -54,7 +54,7 @@ const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabase
 
 const copy = {
   ru: {
-    title: "Blox Fruits Prise", subtitle: "Каталог цен и предметов",
+    title: "Drazer Prise", subtitle: "Каталог цен и предметов",
     search: "Найти предмет...", all: "Все предметы", fruits: "Фрукты", skins: "Скины", passes: "Геймпассы", other: "Другое",
     noItems: "Пока нет предметов", noItemsHint: "Проверенные предметы появятся здесь после добавления в каталог.",
     admin: "Админ-панель", signIn: "Войти", email: "Электронная почта", password: "Пароль",
@@ -67,8 +67,8 @@ const copy = {
     deleteConfirm: "Удалить этот предмет?", adminOnly: "Управление доступно только авторизованному администратору.",
     language: "Язык", filter: "Фильтр", allTypes: "Все типы", valueLabel: "Стоимость"
   },
-  en: {
-    title: "Blox Fruits Prise", subtitle: "Items & values catalog",
+    en: {
+    title: "Drazer Prise", subtitle: "Items & values catalog",
     search: "Search items...", all: "All items", fruits: "Fruits", skins: "Skins", passes: "Gamepasses", other: "Other",
     noItems: "No items yet", noItemsHint: "Verified items will appear here after they are added to the catalog.",
     admin: "Admin panel", signIn: "Sign in", email: "Email", password: "Password",
@@ -257,7 +257,7 @@ useEffect(() => {
 </div>
   <div className="app-shell">
     <header className="topbar">
-      <a className="brand" href="#"><span className="brand-mark">BFP</span><span><b>{t.title}</b><small>{t.subtitle}</small></span></a>
+      <a className="brand" href="#"><span className="brand-mark">DP</span><span><b>{t.title}</b><small>{t.subtitle}</small></span></a>
       <div className="header-actions">
         <button className="icon-btn language" onClick={() => setLang(lang === "ru" ? "en" : "ru")} title={t.language}><Globe2 size={17}/>{lang.toUpperCase()}</button>
       </div>
@@ -266,7 +266,7 @@ useEffect(() => {
     <main>
       <section className="hero">
         <div className="eyebrow">COMMUNITY ITEM CATALOG</div>
-        <h1>{lang === "ru" ? "«BFP - Реальные цены»" : "«BFP - real prices»"}</h1>
+        <h1>{lang === "ru" ? "«DP - Реальные цены»" : "«DP - real prices»"}</h1>
         <p>{lang === "ru" ? "Ищи фрукты, скины и геймпассы в едином каталоге." : "Find fruits, skins and gamepasses in one simple catalog."}</p>
         <div className="search-wrap"><Search size={19}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder={t.search}/><kbd>⌕</kbd></div>
       </section>
@@ -399,7 +399,7 @@ useEffect(() => {
             </article>)}</div>}
       </section>
     </main>
-    <footer><span className="brand-mark small">BF</span><span>Blox Fruits Prices</span><span className="footer-note">Unofficial community project</span></footer>
+    <footer><span className="brand-mark small">DP</span><span>Drazer Prise</span><span className="footer-note">Unofficial community project</span></footer>
 
     {loginOpen && <div className="overlay" onMouseDown={e => e.target === e.currentTarget && setLoginOpen(false)}><form className="modal compact" onSubmit={signIn}>
       <button type="button" className="close" onClick={() => setLoginOpen(false)}><X/></button><div className="modal-icon"><Shield/></div><h2>{t.admin}</h2><p>{t.adminOnly}</p>
