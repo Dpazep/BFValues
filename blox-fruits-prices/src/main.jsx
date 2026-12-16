@@ -3,7 +3,6 @@ import { createRoot } from "react-dom/client";
 import { createClient } from "@supabase/supabase-js";
 import { Search, Globe2, Shield, Plus, Pencil, Trash2, LogOut, X, Menu } from "lucide-react";
 import "./style.css";
-import { Analytics } from "@vercel/analytics/react";
 function getImageGlow(img) {
   try {
     const canvas = document.createElement("canvas");
