@@ -266,34 +266,7 @@ useEffect(() => {
   window.addEventListener("scroll", handleScroll);
   return () => window.removeEventListener("scroll", handleScroll);
 }, [filtered.length]);
-  
-  return <>
-  {/*
-<div className="sakura-petals" aria-hidden="true">
-    <span className="sakura-petal" style={{"--left":"5%", "--duration":"18s", "--delay":"-4s"}} />
-    <span className="sakura-petal" style={{"--left":"18%", "--duration":"23s", "--delay":"-12s"}} />
-    <span className="sakura-petal" style={{"--left":"32%", "--duration":"20s", "--delay":"-7s"}} />
-    <span className="sakura-petal" style={{"--left":"47%", "--duration":"25s", "--delay":"-16s"}} />
-    <span className="sakura-petal" style={{"--left":"61%", "--duration":"19s", "--delay":"-9s"}} />
-    <span className="sakura-petal" style={{"--left":"76%", "--duration":"22s", "--delay":"-14s"}} />
-    <span className="sakura-petal" style={{"--left":"91%", "--duration":"24s", "--delay":"-5s"}} />
-</div>
-*/}
-    <div className="snowfall" aria-hidden="true">
-  {Array.from({ length: 14 }, (_, i) => (
-    <span
-      key={i}
-      className="snowflake"
-      style={{
-        "--left": `${(i * 37) % 100}%`,
-        "--duration": `${12 + (i % 6) * 3}s`,
-        "--delay": `${-(i * 2)}s`,
-        "--size": `${3 + (i % 3)}px`,
-        "--drift": `${i % 2 === 0 ? 35 : -35}px`
-      }}
-    />
-  ))}
-</div>
+  return (
   <div className="app-shell">
     <header className="topbar">
       <a className="brand" href="#"><span className="brand-mark">DP</span><span><b>{t.title}</b><small>{t.subtitle}</small></span></a>
@@ -476,7 +449,8 @@ useEffect(() => {
       </form>
       <div className="admin-list"><h3>{lang === "ru" ? "Предметы в каталоге" : "Catalog items"}</h3>{items.map(item => <div key={item.id}><span>{item.name_en} <small>({item.type})</small></span><button onClick={() => startEdit(item)}><Pencil size={14}/></button></div>)}</div>
     </div></div>}
-  </div>
-   </>;
+    </div>
+  );
 }
+
 createRoot(document.getElementById("root")).render(<App/>);
